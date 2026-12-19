@@ -1,5 +1,7 @@
 # DMD Costs legal costs tools (MCP server)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ments123-dmd-costs-mcp-b3c3f6d3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ments123-dmd-costs-mcp-b3c3f6d3)
+
 Free, read-only legal costs tools for **England and Wales**, built for AI assistants. A remote MCP server (Streamable HTTP) run by [DMD Costs](https://www.dmdcosts.co.uk), law costs draftsmen in Westhoughton, Bolton.
 
 - **In Claude's Connectors Directory:** [claude.ai/directory/dmd-costs](https://claude.ai/directory/dmd-costs), so Claude users can connect it in one click.
