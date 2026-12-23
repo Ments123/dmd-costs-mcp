@@ -6,8 +6,9 @@ Free, read-only legal costs tools for **England and Wales**, built for AI assist
 - **MCP endpoint:** `https://www.dmdcosts.co.uk/mcp`. No key and no sign-up.
 - **REST API:** `https://www.dmdcosts.co.uk/api/tools`, documented in OpenAPI at `https://www.dmdcosts.co.uk/openapi.json`.
 - **Every tool, for people:** [dmdcosts.co.uk/legal-costs-help](https://www.dmdcosts.co.uk/legal-costs-help).
+- **Quotes and instructions:** a separate server lets an assistant [ask DMD Costs for a quote](#ask-for-a-quote-or-instruct-dmd-costs).
 
-39 tools, server version 1.17.1. Each tool runs the same code as its page on dmdcosts.co.uk. Every answer is plain text an assistant can quote, citing its rule, with a link to the page and the date the rules were last checked. Over MCP the answer comes once, as text, to keep the tokens down; the REST API also returns it as structured JSON.
+39 tools, server version 1.19.0. Each tool runs the same code as its page on dmdcosts.co.uk. Every answer is plain text an assistant can quote, citing its rule, with a link to the page and the date the rules were last checked. Over MCP the answer comes once, as text, to keep the tokens down; the REST API also returns it as structured JSON.
 
 ## Connect
 
@@ -68,7 +69,7 @@ gemini extensions install https://github.com/Ments123/dmd-costs-mcp
 | `find_detailed_assessment_court` | Where to file in detailed assessment (CPR 47.4; PD 47 paras 4.1 and 4.2) | Says which court office deals with a detailed assessment in England and Wales, from the court named on the case: the local County Court hearing centre or district registry, or the Senior Courts Costs Office (SCCO). |
 | `calculate_deemed_service` | Deemed service calculator (CPR 6.14, 6.26, 10.3, 15.4) | Works out when a claim form and particulars of claim are deemed served in England and Wales, and every date that follows: acknowledgment of service, the defence, agreed extensions and the earliest default judgment, with bank holidays and court closures. |
 | `calculate_civil_court_fees` | Civil court fees calculator (EX50, fees from 13 July 2026) | Works out the main civil court fees in England and Wales, with fee numbers: the issue fee for money, non-money (such as repairs), possession, goods, costs-only (CPR 46.14) and Solicitors Act claims; hearing fees by track; applications; appeals; detailed assessment by the size of the bill; default costs certificates; enforcement; and creditors' winding-up and bankruptcy petitions, where the official receiver's deposit is shown separately because it is not a court fee. |
-| `find_court_fee_by_form` | Court fee finder by form (EX50: N244, N245, N293A, N379 and more) | Finds the civil court fee in England and Wales for a court form or a step, by form number or in words (for example "N244", "N245", "warrant of control", "set aside a CCJ", "Tomlin order", "charging order"): each fee with its fee number in Schedule 1 to the Civil Proceedings Fees Order 2008, when it is paid, notes with their source, and our reading, labelled as such, where neither the Order nor the EX50 ties the fee to the form. |
+| `find_court_fee_by_form` | Court fee finder by form (EX50: N244, N245, N293A, D8, C100 and more) | Finds the civil or family court fee in England and Wales for a court form or a step, by form number or in words (for example "N244", "N245", "warrant of control", "set aside a CCJ", "Tomlin order", "D8", "C100", "Form A", "divorce"): each fee with its fee number, when it is paid, notes with their source, and our reading, labelled as such, where neither the Order nor the EX50 ties the fee to the form or to the step it is for (forms are matched to their steps from GOV.UK's form pages). |
 | `calculate_interest_on_costs` | Interest on costs calculator (Judgments Act 1838, 8%) | Works out simple interest at 8% a year on an order for costs in England and Wales: from the date of the order (or acceptance of a Part 36 offer, or the date the court set) to the date you choose, allowing for payments on account, the County Court £5,000 rule and its exceptions, and leap years. |
 | `calculate_judgment_interest` | Judgment interest calculator (8% on judgment debts) | Works out simple interest at 8% a year on a judgment debt in England and Wales, from the date of judgment (or a date the court ordered, or in the County Court a date for payment in the judgment) to the date you choose. |
 | `calculate_interest_on_damages` | Interest on damages calculator (special account rate, 2%, 8%) | Works out interest on damages before judgment in England and Wales (Senior Courts Act 1981 s.35A; County Courts Act 1984 s.69), head by head: general damages for pain, suffering and loss of amenity at 2% a year from service of the claim form; past losses running to the end date at half the Court Funds Office special account rate from when they began; a loss on one date (a large expense, a bereavement award, funeral costs) at the full rate; a loss that stopped before the end date by one of three methods; and a debt at 8%, another rate or Bank Rate plus a margin, with wording for the particulars of claim (CPR 16.4(2)). |
@@ -101,9 +102,18 @@ gemini extensions install https://github.com/Ments123/dmd-costs-mcp
 - **Sourced.** Answers name the rule, practice direction or statute they apply, and link to the page that explains it.
 - **The court-form builders stay in the browser.** The N252, N254, N258, N260 and other form builders on dmdcosts.co.uk run in the user's browser, so case details never reach the server, and they are not part of this server.
 
+## Ask for a quote, or instruct DMD Costs
+
+A second server, kept apart from the tools, lets an assistant ask DMD Costs for a quote or start an instruction for you: `https://www.dmdcosts.co.uk/mcp/instruct` (Streamable HTTP, no key).
+
+- `get_dmd_costs_service_details`: what DMD Costs does, its usual turnaround, how its fees work and what to put in a quote request. Read-only.
+- `request_costs_quote` and `start_costs_instruction`: send your details to DMD Costs by email. The assistant is told to show you exactly what will be sent, and to send it only after you agree.
+
+The server gives no price. A person at DMD Costs replies.
+
 ## Privacy
 
-The tools keep no record of what you ask. The hosting provider's standard request logs may record request metadata, such as the time and IP address, for security. Privacy policy: [dmdcosts.co.uk/privacy-policy](https://www.dmdcosts.co.uk/privacy-policy).
+The tools keep no record of what you ask. The separate quote and instruction server emails DMD Costs the details you approved in the assistant. The hosting provider's standard request logs may record request metadata, such as the time and IP address, for security. Privacy policy: [dmdcosts.co.uk/privacy-policy](https://www.dmdcosts.co.uk/privacy-policy).
 
 ## Not legal advice
 
@@ -111,6 +121,6 @@ A guide to the rules in England and Wales, kept current, not legal advice. Check
 
 ## About DMD Costs
 
-DMD Costs is a firm of law costs draftsmen, mainly instructed by claimant solicitor firms in housing disrepair, clinical negligence and MoD noise-induced hearing loss claims. Website: [www.dmdcosts.co.uk](https://www.dmdcosts.co.uk). Contact: info@dmdcosts.co.uk.
+DMD Costs is a firm of law costs draftsmen working for solicitor firms across England and Wales, for claimants and defendants. It drafts bills of costs, Points of Dispute, Replies, costs budgets and N260 statements, and negotiates costs to settlement, in housing disrepair, clinical negligence, MoD noise-induced hearing loss, personal injury and catastrophic injury claims. It is not a firm of Costs Lawyers or solicitors. Website: [www.dmdcosts.co.uk](https://www.dmdcosts.co.uk). Contact: info@dmdcosts.co.uk.
 
-The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=dmd-costs-tools) as `io.github.Ments123/dmd-costs-tools`.
+The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=dmd-costs-tools) as `io.github.Ments123/dmd-costs-tools`, and on [Glama](https://glama.ai/mcp/connectors/io.github.Ments123/dmd-costs-tools).
