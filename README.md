@@ -51,6 +51,27 @@ claude mcp add --transport http dmd-costs https://www.dmdcosts.co.uk/mcp
 gemini extensions install https://github.com/Ments123/dmd-costs-mcp
 ```
 
+## An example
+
+A made-up case: costs were awarded by a judgment on 12 October 2026, and the notice of commencement was served on 8 January 2027. Asked for the detailed assessment timetable, an assistant calls `calculate_detailed_assessment_deadlines` and gets this answer, word for word (a line naming the source follows it):
+
+> Detailed assessment timetable (CPR Part 47), from judgment or order on Monday 12 October 2026:
+>
+> - Commence detailed assessment: Tuesday 12 January 2027. Serve the notice of commencement (Form N252), the bill and the other documents PD 47 para 5.2 lists on the paying party and any other relevant persons. (CPR 47.6 and 47.7) Note: To be deemed served by Tuesday 12 January 2027, send by email before 4.30pm on Tuesday 12 January 2027 or by first class post by Sunday 10 January 2027 (CPR 6.26). If it is late, the paying party can apply for an order requiring commencement by a set date on pain of losing costs; without that, the court may disallow interest (CPR 47.8).
+> - Points of Dispute due: Friday 29 January 2027. The paying party serves its Points of Dispute on the receiving party and every other party. (CPR 47.9(2)) Note: To be deemed served by Friday 29 January 2027, send by email before 4.30pm on Friday 29 January 2027 or by first class post by Wednesday 27 January 2027 (CPR 6.26). Time can be extended by written agreement or by the court (PD 47 para 8.1; CPR 2.11).
+> - Earliest request for a default costs certificate: Saturday 30 January 2027. If no Points of Dispute have been served, the receiving party can file Form N254 from this date. (CPR 47.9(4) and 47.11; PD 47 para 10.1) Note: The court office is closed on Saturday 30 January 2027 (a Saturday), so the request can be filed from Monday 1 February 2027. The certificate cannot be issued if any party serves Points of Dispute before it is issued, even late (CPR 47.9(5)).
+> - Request a detailed assessment hearing: Monday 12 April 2027. If Points of Dispute have been served, file Form N258 with the documents PD 47 para 13.2 lists. Where the costs claimed are £75,000 or less, this starts a provisional assessment, and the request must also include the documents in PD 47 para 14.3, among them the para 8.3 offer letter, any offers in a sealed envelope and the completed Precedent G. (CPR 47.14(1) and 47.15) Note: Counted from the end of the CPR 47.7 period. If the court directed a different period for commencing, count from the end of that period instead; an agreed extension may not move this date (CPR 47.14(1)).
+>
+> Work it out with your own dates at https://www.dmdcosts.co.uk/detailed-assessment-deadline-calculator.
+
+To run it yourself, without an assistant:
+
+```bash
+curl -X POST https://www.dmdcosts.co.uk/api/tools/detailed-assessment-deadlines \
+  -H "content-type: application/json" \
+  -d '{"rightToCostsKind":"judgment","rightToCostsDate":"2026-10-12","noticeServed":"2027-01-08"}'
+```
+
 ## Tools
 
 | Tool | What it is | What it does |
