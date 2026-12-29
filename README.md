@@ -3,12 +3,13 @@
 Free, read-only legal costs tools for **England and Wales**, built for AI assistants. A remote MCP server (Streamable HTTP) run by [DMD Costs](https://www.dmdcosts.co.uk), law costs draftsmen in Westhoughton, Bolton.
 
 - **In Claude's Connectors Directory:** [claude.ai/directory/dmd-costs](https://claude.ai/directory/dmd-costs), so Claude users can connect it in one click.
+- **In ChatGPT's plugin directory:** [DMD Costs Tools](https://chatgpt.com/plugins/plugin_asdk_app_6b243edbd2388191958e60a056e06e30).
 - **MCP endpoint:** `https://www.dmdcosts.co.uk/mcp`. No key and no sign-up.
 - **REST API:** `https://www.dmdcosts.co.uk/api/tools`, documented in OpenAPI at `https://www.dmdcosts.co.uk/openapi.json`.
 - **Every tool, for people:** [dmdcosts.co.uk/legal-costs-help](https://www.dmdcosts.co.uk/legal-costs-help).
 - **Quotes and instructions:** a separate server lets an assistant [ask DMD Costs for a quote](#ask-for-a-quote-or-instruct-dmd-costs).
 
-39 tools, server version 1.19.0. Each tool runs the same code as its page on dmdcosts.co.uk. Every answer is plain text an assistant can quote, citing its rule, with a link to the page and the date the rules were last checked. Over MCP the answer comes once, as text, to keep the tokens down; the REST API also returns it as structured JSON.
+39 tools. Each tool runs the same code as its page on dmdcosts.co.uk. Every answer is plain text an assistant can quote, citing its rule, with a link to the page and the date the rules were last checked. Over MCP the answer comes once, as text, to keep the tokens down; the REST API also returns it as structured JSON.
 
 ## Connect
 
@@ -32,7 +33,7 @@ claude mcp add --transport http dmd-costs https://www.dmdcosts.co.uk/mcp
 { "servers": { "dmd-costs": { "type": "http", "url": "https://www.dmdcosts.co.uk/mcp" } } }
 ```
 
-**ChatGPT:** where your plan allows custom connectors, add a connector with the URL `https://www.dmdcosts.co.uk/mcp` and no authentication. A GPT or another tool that uses OpenAPI actions can import `https://www.dmdcosts.co.uk/openapi.json` instead.
+**ChatGPT:** open [DMD Costs Tools in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b243edbd2388191958e60a056e06e30), sign in and connect it. Or, where your plan allows custom connectors, add a connector with the URL `https://www.dmdcosts.co.uk/mcp` and no authentication. A GPT or another tool that uses OpenAPI actions can import `https://www.dmdcosts.co.uk/openapi.json` instead.
 
 **VS Code, in one click:** [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=dmd-costs&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.dmdcosts.co.uk%2Fmcp%22%7D).
 
