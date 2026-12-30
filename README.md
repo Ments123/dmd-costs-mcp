@@ -122,6 +122,7 @@ curl -X POST https://www.dmdcosts.co.uk/api/tools/detailed-assessment-deadlines 
 - **Read-only.** Every tool is annotated `readOnlyHint: true` and `destructiveHint: false`. Nothing is written or sent anywhere.
 - **Stateless.** Inputs are used to work out the answer and are not stored by the tools.
 - **Sourced.** Answers name the rule, practice direction or statute they apply, and link to the page that explains it.
+- **Strict about inputs.** A date, amount or choice a tool cannot read, or an input it does not know, is refused with a message naming it. It is never left out of the answer without a word.
 - **The court-form builders stay in the browser.** The N252, N254, N258, N260 and other form builders on dmdcosts.co.uk run in the user's browser, so case details never reach the server, and they are not part of this server.
 
 ## Ask for a quote, or instruct DMD Costs
